@@ -2,12 +2,24 @@
 <html lang="hi" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Shri Hit Chaturasi Ji — 84 Divine Verses of Prema Bhakti by Shri Hit Harivansh Mahaprabhu. A quiet sacred exhibition reader with bilingual meanings and Vrindavan miniature paintings."
     />
     <meta name="theme-color" content="#14110f" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("hitchaturasi-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", saved === "light" ? "#faf7f2" : "#14110f");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

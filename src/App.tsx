@@ -294,9 +294,9 @@ export default function App() {
     window.speechSynthesis.speak(utterance);
   }, [currentSlide, isSpeaking, lang, speechSupported, stopSpeech]);
 
-  // Autoplay timer
+  // Autoplay timer (pauses cleanly while TTS read-aloud is active)
   useEffect(() => {
-    if (isPlaying && !isIndexOpen && !lightboxAsset) {
+    if (isPlaying && !isSpeaking && !isIndexOpen && !lightboxAsset) {
       autoplayTimerRef.current = window.setInterval(() => {
         setDirection(1);
         setCurrentSlide((prev) => (prev + 1) % TOTAL_SLIDES);
@@ -308,7 +308,7 @@ export default function App() {
         autoplayTimerRef.current = null;
       }
     };
-  }, [isPlaying, isIndexOpen, lightboxAsset]);
+  }, [isPlaying, isSpeaking, isIndexOpen, lightboxAsset]);
 
   // Fullscreen listener
   useEffect(() => {
