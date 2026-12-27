@@ -141,3 +141,11 @@
     color: #1f1914 !important;
   }
 }
+
+/* === Hit Chaturasi Divya Darshan: Sacred Verse Polish (Safe Drop-In) === */
+[lang="hi"], [lang="sa"], .font-devanagari, .devanagari { line-height: 1.9; text-rendering: optimizeLegibility; font-feature-settings: "kern" 1, "liga" 1; }
+p, blockquote { text-wrap: pretty; }
+button, [role="button"], nav a { min-height: 44px; touch-action: manipulation; transition: transform 200ms ease, border-color 200ms ease, box-shadow 220ms ease; }
+button:hover, nav a:hover { box-shadow: 0 0 20px -10px rgba(200, 155, 60, 0.45); }
+:focus-visible { outline: 2px solid var(--accent, #c89b3c); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
