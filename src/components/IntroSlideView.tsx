@@ -41,15 +41,15 @@ export function IntroSlideView({
   // 1. Opening Monograph Cover
   if (slide.type === "cover") {
     return (
-      <section className="mx-auto flex min-h-[calc(100vh-8.5rem)] max-w-6xl items-center px-6 py-8 sm:px-10 md:py-12 lg:px-14">
-        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="mx-auto flex min-h-[calc(100vh-8.5rem)] max-w-6xl items-center px-6 py-8 sm:px-10 md:py-12 lg:px-14 dd-cover">
+        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14 dd-cover-grid">
           {/* Typography Column */}
           <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-7">
             <p className="font-ui text-[0.7rem] uppercase tracking-[0.26em] text-[var(--accent)]">
               Radhavallabh Sampradaya · Vrindavan
             </p>
 
-            <h1 className="mt-5 font-devanagari text-[clamp(2.6rem,5.4vw,4.5rem)] font-normal leading-[1.18] tracking-tight text-[var(--ink)]">
+            <h1 className="mt-5 font-devanagari text-[clamp(2.6rem,5.4vw,4.5rem)] font-normal leading-[1.18] tracking-tight text-[var(--ink)] dd-cover-title">
               {slide.title}
             </h1>
 
@@ -114,7 +114,7 @@ export function IntroSlideView({
 
           {/* Sacred Artwork Plate */}
           {slide.image && (
-            <div className="order-1 mx-auto w-full max-w-sm lg:order-2 lg:col-span-5 lg:max-w-none">
+            <div className="order-1 mx-auto w-full max-w-sm lg:order-2 lg:col-span-5 lg:max-w-none dd-cover-art">
               <ArtworkPlate
                 src={slide.image}
                 alt={slide.title}
@@ -143,7 +143,7 @@ export function IntroSlideView({
     const showHi = lang === "both" || lang === "hi";
 
     return (
-      <section className="mx-auto max-w-6xl px-6 py-8 sm:px-10 md:py-12 lg:px-14">
+      <section className="mx-auto max-w-6xl px-6 py-8 sm:px-10 md:py-12 lg:px-14 dd-intro-page">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {slide.image && (
             <div className="mx-auto w-full max-w-sm lg:sticky lg:top-24 lg:col-span-5 lg:max-w-none">

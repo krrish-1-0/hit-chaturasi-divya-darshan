@@ -149,3 +149,904 @@ button, [role="button"], nav a { min-height: 44px; touch-action: manipulation; t
 button:hover, nav a:hover { box-shadow: 0 0 20px -10px rgba(200, 155, 60, 0.45); }
 :focus-visible { outline: 2px solid var(--accent, #c89b3c); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* === Divya Darshan 2026 W3C Devanagari & Editorial Upgrade === */
+:root {
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: max(5rem, env(safe-area-inset-bottom, 16px));
+}
+html, body, #root {
+  min-height: 100dvh;
+}
+/* W3C Devanagari Layout: strictly zero letter-spacing to protect conjuncts & shirorekha */
+:lang(hi), :lang(sa), [lang="hi"], [lang="sa"], .font-devanagari, .devanagari {
+  letter-spacing: 0 !important;
+  overflow: visible;
+  padding-block: 0.08em;
+}
+/* Tabular numerals for pada numbers (1-84), slide counters, and folio indices */
+.tabular-nums, [data-pada-num], time, kbd, .font-mono {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+article, section, [id^="pada"] {
+  scroll-margin-top: 5rem;
+}
+/* Safe-area bottom padding for iOS/Android slide navigation bars */
+nav.fixed.bottom-0, footer.fixed.bottom-0, .fixed.bottom-0 {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+@media (prefers-reduced-transparency: reduce) {
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  button, a, [role="button"] {
+    border-width: 1.5px !important;
+  }
+}
+
+
+/* ==========================================================================
+   DIVYA DARSHAN — CONTEMPORARY SACRED EXHIBITION
+   Scoped visual system: deep indigo, antique brass, gallery plates and folios.
+   Existing content, slide order, controls and local-storage contracts remain.
+   ========================================================================== */
+
+.divya-darshan-shell {
+  --canvas: #10131e;
+  --surface: #171c2b;
+  --surface-elevated: #222a3e;
+  --ink: #f4f0e7;
+  --ink-secondary: #c9c5bc;
+  --muted: #9c9aad;
+  --accent: #c6a66d;
+  --accent-soft: rgba(198, 166, 109, .14);
+  --accent-border: rgba(198, 166, 109, .38);
+  --border: rgba(236, 231, 220, .1);
+  --border-strong: rgba(236, 231, 220, .2);
+  --bar-bg: rgba(16, 19, 30, .88);
+  --backdrop: rgba(5, 7, 13, .76);
+  --plate-shadow: 0 20px 54px rgba(0, 0, 0, .38), 0 0 0 1px rgba(236, 231, 220, .07);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100dvh;
+  background:
+    radial-gradient(60rem 42rem at 50% -25rem, rgba(77, 91, 137, .24), transparent 74%),
+    radial-gradient(42rem 35rem at 100% 52%, rgba(176, 139, 76, .045), transparent 76%),
+    var(--canvas);
+  color: var(--ink);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="light"] .divya-darshan-shell {
+  --canvas: #f4f1eb;
+  --surface: #fffdf8;
+  --surface-elevated: #eae6df;
+  --ink: #242737;
+  --ink-secondary: #535463;
+  --muted: #777988;
+  --accent: #8b672f;
+  --accent-soft: rgba(139, 103, 47, .1);
+  --accent-border: rgba(139, 103, 47, .34);
+  --border: rgba(40, 42, 56, .1);
+  --border-strong: rgba(40, 42, 56, .2);
+  --bar-bg: rgba(248, 246, 241, .9);
+  --backdrop: rgba(27, 29, 40, .44);
+  --plate-shadow: 0 18px 42px rgba(47, 45, 40, .1), 0 0 0 1px rgba(40, 42, 56, .07);
+  background:
+    radial-gradient(62rem 40rem at 50% -26rem, rgba(133, 141, 175, .17), transparent 74%),
+    radial-gradient(42rem 35rem at 100% 52%, rgba(179, 145, 87, .05), transparent 76%),
+    var(--canvas);
+}
+
+.divya-darshan-shell,
+.divya-darshan-shell * {
+  box-sizing: border-box;
+}
+
+.divya-darshan-shell button,
+.divya-darshan-shell a,
+.divya-darshan-shell input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.divya-darshan-shell button {
+  touch-action: manipulation;
+}
+
+.divya-darshan-shell :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.divya-darshan-shell ::selection {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.divya-darshan-shell .font-devanagari,
+.divya-darshan-shell .font-devanagari-verse,
+.divya-darshan-shell :lang(hi),
+.divya-darshan-shell :lang(sa) {
+  letter-spacing: 0 !important;
+  font-feature-settings: "kern" 1, "liga" 1;
+  font-kerning: normal;
+}
+
+.divya-darshan-shell p {
+  text-wrap: pretty;
+}
+
+/* Reading progress and exhibition header */
+.divya-darshan-shell .dd-progress {
+  height: 3px;
+  background: var(--border-strong);
+}
+
+.divya-darshan-shell .dd-progress > div {
+  background: linear-gradient(90deg, var(--accent), #e0c28a 58%, #a98753);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.divya-darshan-shell .dd-topbar {
+  height: 66px;
+  border-color: var(--border);
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .08);
+}
+
+.divya-darshan-shell .dd-topbar-inner {
+  height: 100%;
+  max-width: 1280px;
+  padding-inline: 26px;
+  gap: 16px;
+}
+
+.divya-darshan-shell .dd-topbar button {
+  min-height: 40px;
+  border-radius: 11px;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.divya-darshan-shell .dd-topbar button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.divya-darshan-shell .dd-topbar button[aria-label="Open index"] {
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+.divya-darshan-shell .dd-topbar button[aria-label="Open index"]:hover {
+  border-color: var(--accent-border);
+}
+
+.divya-darshan-shell .dd-topbar button[aria-label="Search verses"],
+.divya-darshan-shell .dd-topbar button[aria-label="Bookmark this folio"],
+.divya-darshan-shell .dd-topbar button[aria-label="Remove bookmark"],
+.divya-darshan-shell .dd-topbar button[aria-label="Switch to light mode"],
+.divya-darshan-shell .dd-topbar button[aria-label="Switch to dark mode"] {
+  width: 40px;
+  height: 40px;
+}
+
+.divya-darshan-shell .dd-topbar button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.divya-darshan-shell .dd-topbar .font-devanagari {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.divya-darshan-shell .dd-stage {
+  min-height: calc(100dvh - 4.125rem);
+  position: relative;
+}
+
+/* Opening cover: a gallery title wall with one dominant artwork plate */
+.divya-darshan-shell .dd-cover {
+  position: relative;
+  max-width: 1280px;
+  min-height: calc(100dvh - 9rem);
+  padding: clamp(34px, 5vw, 72px) clamp(22px, 4vw, 56px);
+}
+
+.divya-darshan-shell .dd-cover::before {
+  content: "";
+  position: absolute;
+  inset: 24px 30px;
+  pointer-events: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  opacity: .55;
+}
+
+.divya-darshan-shell .dd-cover-grid {
+  position: relative;
+  z-index: 1;
+  gap: clamp(36px, 6vw, 88px);
+}
+
+.divya-darshan-shell .dd-cover-grid > div:first-child {
+  padding-block: 22px;
+}
+
+.divya-darshan-shell .dd-cover-grid > div:first-child > p:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+}
+
+.divya-darshan-shell .dd-cover-grid > div:first-child > p:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.divya-darshan-shell .dd-cover-title {
+  max-width: 13ch;
+  margin-top: 27px;
+  color: var(--ink);
+  font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", Georgia, serif;
+  font-size: clamp(3.15rem, 6vw, 5.5rem);
+  line-height: 1.28;
+  letter-spacing: 0 !important;
+  text-wrap: balance;
+  text-shadow: 0 8px 35px rgba(0, 0, 0, .12);
+}
+
+.divya-darshan-shell .dd-cover-grid .font-editorial {
+  max-width: 34ch;
+  line-height: 1.55;
+}
+
+.divya-darshan-shell .dd-cover-grid .gallery-plate {
+  position: relative;
+  padding: 13px;
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--surface-elevated) 80%, var(--accent-soft)), var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--border-strong));
+  box-shadow: 0 28px 72px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.divya-darshan-shell .dd-cover-grid .gallery-plate > div {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-elevated);
+}
+
+.divya-darshan-shell .dd-cover-grid .gallery-plate img {
+  filter: saturate(.86) contrast(1.04);
+  transition: filter .5s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.divya-darshan-shell .dd-cover-grid .gallery-plate:hover img {
+  filter: saturate(1) contrast(1.06);
+  transform: scale(1.025);
+}
+
+.divya-darshan-shell .dd-cover-grid figcaption {
+  padding-inline: 3px;
+  color: var(--muted);
+}
+
+.divya-darshan-shell .dd-cover-grid figcaption span:first-child {
+  color: var(--ink-secondary);
+}
+
+.divya-darshan-shell .dd-cover-grid button {
+  min-height: 48px;
+  padding-inline: 21px;
+  border-radius: 11px;
+  font-weight: 650;
+}
+
+.divya-darshan-shell .dd-cover-grid button:first-child {
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.divya-darshan-shell .dd-cover-grid button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 28px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.divya-darshan-shell .dd-cover-grid button:nth-child(2) {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.divya-darshan-shell .dd-cover-grid button:nth-child(2):hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+/* Introductory, invocation and closing folios */
+.divya-darshan-shell .dd-intro-page {
+  max-width: 1280px;
+  padding-block: clamp(36px, 5vw, 72px);
+}
+
+.divya-darshan-shell .dd-intro-page h1 {
+  color: var(--ink);
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  line-height: 1.3;
+}
+
+.divya-darshan-shell .dd-intro-page .font-editorial {
+  max-width: 68ch;
+  line-height: 1.86;
+}
+
+.divya-darshan-shell .dd-intro-page .font-devanagari {
+  max-width: 62ch;
+  line-height: 2.02;
+}
+
+.divya-darshan-shell .dd-intro-page .gallery-plate {
+  padding: 11px;
+  border-radius: 18px;
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--border-strong));
+}
+
+.divya-darshan-shell .dd-intro-page .gallery-plate > div {
+  border-radius: 11px;
+}
+
+.divya-darshan-shell .dd-intro-page > div > div:last-child {
+  border-radius: 18px;
+}
+
+/* Pada reading: illustrated gallery folio or quiet central verse plate */
+.divya-darshan-shell .dd-pada-page {
+  max-width: 1280px;
+  padding-top: clamp(35px, 4.5vw, 62px);
+  padding-bottom: 130px;
+}
+
+.divya-darshan-shell .dd-pada-illustrated > div {
+  gap: clamp(32px, 4.8vw, 68px);
+}
+
+.divya-darshan-shell .dd-pada-art-col {
+  top: 92px;
+}
+
+.divya-darshan-shell .dd-pada-art-col .gallery-plate {
+  padding: 12px;
+  border-radius: 19px;
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--border-strong));
+  background: linear-gradient(145deg, var(--surface-elevated), var(--surface));
+  box-shadow: var(--plate-shadow);
+}
+
+.divya-darshan-shell .dd-pada-art-col .gallery-plate > div {
+  border-radius: 11px;
+}
+
+.divya-darshan-shell .dd-pada-reading {
+  min-width: 0;
+  padding: clamp(23px, 3.1vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(32rem 16rem at 50% 0%, var(--accent-soft), transparent 75%),
+    var(--surface);
+  box-shadow: var(--plate-shadow);
+}
+
+.divya-darshan-shell .dd-pada-reading > div:first-child {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.divya-darshan-shell .dd-pada-reading > p.font-editorial {
+  margin-top: 17px;
+  color: var(--accent);
+}
+
+.divya-darshan-shell .dd-pada-reading .dd-original-verse {
+  padding-top: 24px;
+}
+
+.divya-darshan-shell .dd-original-verse .font-devanagari-verse {
+  font-size: clamp(1.28rem, 1.05rem + .56vw, 1.66rem);
+  line-height: 2.06;
+  text-wrap: pretty;
+}
+
+.divya-darshan-shell .dd-original-verse .text-\[var\(--accent\)\] {
+  color: var(--accent);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.divya-darshan-shell .dd-meaning-block {
+  padding: 22px 21px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface-elevated) 55%, var(--surface));
+}
+
+.divya-darshan-shell .dd-meaning-block .font-ui {
+  color: var(--accent);
+  font-size: .63rem;
+  font-weight: 750;
+}
+
+.divya-darshan-shell .dd-meaning-block .font-devanagari {
+  line-height: 2.02;
+}
+
+.divya-darshan-shell .dd-meaning-block .font-editorial {
+  line-height: 1.82;
+}
+
+.divya-darshan-shell .dd-pada-reading .ornament-divider,
+.divya-darshan-shell .dd-pada-centered .ornament-divider {
+  opacity: .78;
+}
+
+.divya-darshan-shell .dd-pada-reading nav,
+.divya-darshan-shell .dd-pada-centered nav {
+  margin-top: 32px;
+  padding-top: 21px;
+  border-color: var(--border-strong);
+}
+
+.divya-darshan-shell .dd-pada-reading nav button,
+.divya-darshan-shell .dd-pada-centered nav button {
+  min-height: 76px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+}
+
+.divya-darshan-shell .dd-pada-reading nav button:hover,
+.divya-darshan-shell .dd-pada-centered nav button:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.divya-darshan-shell .dd-pada-centered {
+  max-width: 940px;
+  padding-top: clamp(42px, 6vw, 78px);
+  padding-bottom: 140px;
+}
+
+.divya-darshan-shell .dd-pada-centered > div:first-child {
+  padding-bottom: 18px;
+}
+
+.divya-darshan-shell .dd-pada-centered > .text-center {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: 25px clamp(18px, 4vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(26rem 18rem at 50% 0%, var(--accent-soft), transparent 78%),
+    var(--surface);
+  box-shadow: var(--plate-shadow);
+}
+
+.divya-darshan-shell .dd-pada-centered .dd-original-verse {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+.divya-darshan-shell .dd-pada-centered .dd-original-verse .font-devanagari-verse {
+  font-size: clamp(1.35rem, 1.08rem + .7vw, 1.78rem);
+  line-height: 2.12;
+}
+
+.divya-darshan-shell .dd-pada-centered .dd-meaning-block {
+  margin-top: 27px;
+  text-align: left;
+}
+
+/* Artwork and magnified image viewing */
+.divya-darshan-shell .dd-artwork-plate figcaption {
+  color: var(--muted);
+}
+
+.divya-darshan-shell .dd-artwork-frame {
+  border-radius: 13px;
+  border-color: var(--border-strong);
+}
+
+.divya-darshan-shell .dd-artwork-frame:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.divya-darshan-shell .dd-artwork-frame img {
+  display: block;
+  transition: transform .75s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+
+.divya-darshan-shell .dd-artwork-frame:hover img {
+  transform: scale(1.025);
+}
+
+/* Index drawer: curated catalog instead of a generic sidebar */
+.divya-darshan-shell .dd-index-layer {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.divya-darshan-shell .dd-index-panel {
+  width: min(100%, 470px);
+  max-width: 470px;
+  border-left-color: var(--border-strong);
+  background: var(--surface);
+  box-shadow: -28px 0 80px rgba(0, 0, 0, .3);
+}
+
+.divya-darshan-shell .dd-index-header {
+  padding: 26px 25px 19px;
+  background:
+    radial-gradient(20rem 12rem at 85% 0%, var(--accent-soft), transparent 75%),
+    var(--surface);
+}
+
+.divya-darshan-shell .dd-index-header h2 {
+  font-size: 1.65rem;
+  letter-spacing: -.02em;
+}
+
+.divya-darshan-shell .dd-index-panel input[type="search"] {
+  min-height: 46px;
+  border-radius: 10px;
+  border-color: var(--border-strong);
+  background: var(--canvas);
+}
+
+.divya-darshan-shell .dd-index-panel input[type="search"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.divya-darshan-shell .dd-index-panel button {
+  min-height: 40px;
+}
+
+.divya-darshan-shell .dd-index-panel li > button {
+  min-height: 60px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.divya-darshan-shell .dd-index-panel li > button:hover {
+  border-color: var(--border);
+}
+
+.divya-darshan-shell .dd-index-panel li > button[aria-current="true"],
+.divya-darshan-shell .dd-index-panel li > button.bg-\[var\(--accent-soft\)\] {
+  border-color: var(--accent-border);
+}
+
+.divya-darshan-shell .dd-index-panel kbd {
+  border-color: var(--border-strong);
+  background: var(--surface-elevated);
+}
+
+/* Floating controls: restrained brass-rimmed reader console */
+.divya-darshan-shell .dd-dock-wrap {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.divya-darshan-shell .dd-dock {
+  max-width: 700px;
+  min-height: 57px;
+  padding: 7px 9px;
+  gap: 6px;
+  border-color: var(--border-strong);
+  border-radius: 16px;
+  background: var(--bar-bg);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, .27), inset 0 1px 0 rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+.divya-darshan-shell .dd-dock button {
+  min-height: 40px;
+  min-width: 40px;
+  border-radius: 11px;
+}
+
+.divya-darshan-shell .dd-dock button:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.divya-darshan-shell .dd-dock button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.divya-darshan-shell .dd-dock button[title*="Jump to any folio"] {
+  min-width: 88px;
+  padding-inline: 10px;
+}
+
+.divya-darshan-shell .dd-dock .text-xs {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile and tablet composition */
+@media (max-width: 1024px) {
+  .divya-darshan-shell .dd-cover {
+    min-height: 0;
+    padding-top: 42px;
+    padding-bottom: 60px;
+  }
+  .divya-darshan-shell .dd-cover::before {
+    inset-inline: 18px;
+  }
+  .divya-darshan-shell .dd-cover-grid {
+    gap: 34px;
+  }
+  .divya-darshan-shell .dd-cover-grid > div:first-child {
+    order: 2;
+  }
+  .divya-darshan-shell .dd-cover-art {
+    order: 1;
+    max-width: 460px;
+  }
+  .divya-darshan-shell .dd-cover-title {
+    max-width: 15ch;
+    font-size: clamp(2.8rem, 7vw, 4.3rem);
+  }
+  .divya-darshan-shell .dd-pada-page {
+    padding-top: 30px;
+  }
+  .divya-darshan-shell .dd-pada-reading {
+    padding: 26px;
+  }
+  .divya-darshan-shell .dd-index-panel {
+    max-width: min(470px, 92vw);
+  }
+}
+
+@media (max-width: 640px) {
+  .divya-darshan-shell .dd-topbar {
+    height: 59px;
+  }
+  .divya-darshan-shell .dd-topbar-inner {
+    gap: 5px;
+    padding-inline: 11px;
+  }
+  .divya-darshan-shell .dd-topbar-inner > button:first-child {
+    gap: 7px;
+  }
+  .divya-darshan-shell .dd-topbar-inner > button:first-child span {
+    font-size: .92rem;
+  }
+  .divya-darshan-shell .dd-topbar button {
+    min-height: 38px;
+  }
+  .divya-darshan-shell .dd-topbar button[aria-label="Search verses"],
+  .divya-darshan-shell .dd-topbar button[aria-label="Bookmark this folio"],
+  .divya-darshan-shell .dd-topbar button[aria-label="Remove bookmark"],
+  .divya-darshan-shell .dd-topbar button[aria-label="Switch to light mode"],
+  .divya-darshan-shell .dd-topbar button[aria-label="Switch to dark mode"] {
+    width: 36px;
+    height: 36px;
+  }
+  .divya-darshan-shell .dd-topbar button[aria-label="Open index"] {
+    padding-inline: 9px;
+    font-size: .63rem;
+  }
+  .divya-darshan-shell .dd-cover {
+    padding: 25px 16px 66px;
+  }
+  .divya-darshan-shell .dd-cover::before {
+    inset: 12px 8px;
+  }
+  .divya-darshan-shell .dd-cover-grid {
+    gap: 24px;
+  }
+  .divya-darshan-shell .dd-cover-grid > div:first-child {
+    padding-block: 8px;
+  }
+  .divya-darshan-shell .dd-cover-grid > div:first-child > p:first-child {
+    font-size: .57rem;
+    line-height: 1.7;
+    letter-spacing: .15em;
+  }
+  .divya-darshan-shell .dd-cover-title {
+    max-width: none;
+    margin-top: 19px;
+    font-size: clamp(2.55rem, 11vw, 3.8rem);
+    line-height: 1.34;
+  }
+  .divya-darshan-shell .dd-cover-grid .font-editorial {
+    font-size: 1.14rem;
+    line-height: 1.6;
+  }
+  .divya-darshan-shell .dd-cover-art {
+    width: min(100%, 360px);
+  }
+  .divya-darshan-shell .dd-cover-grid .gallery-plate {
+    padding: 8px;
+    border-radius: 15px;
+  }
+  .divya-darshan-shell .dd-cover-grid .gallery-plate > div {
+    border-radius: 9px;
+  }
+  .divya-darshan-shell .dd-cover-grid .gallery-plate figcaption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+    padding-inline: 2px;
+  }
+  .divya-darshan-shell .dd-cover-grid .mt-10 {
+    margin-top: 23px;
+    gap: 8px;
+  }
+  .divya-darshan-shell .dd-cover-grid button {
+    min-height: 45px;
+    padding-inline: 15px;
+    font-size: .62rem;
+    letter-spacing: .1em;
+  }
+  .divya-darshan-shell .dd-intro-page {
+    padding: 25px 17px 82px;
+  }
+  .divya-darshan-shell .dd-intro-page > div {
+    gap: 24px;
+  }
+  .divya-darshan-shell .dd-intro-page h1 {
+    font-size: 1.9rem;
+  }
+  .divya-darshan-shell .dd-intro-page .font-editorial {
+    font-size: 1rem;
+    line-height: 1.82;
+  }
+  .divya-darshan-shell .dd-intro-page .font-devanagari {
+    font-size: 1.04rem;
+    line-height: 2;
+  }
+  .divya-darshan-shell .dd-pada-page {
+    padding: 23px 15px 120px;
+  }
+  .divya-darshan-shell .dd-pada-illustrated > div {
+    gap: 23px;
+  }
+  .divya-darshan-shell .dd-pada-art-col {
+    width: min(100%, 355px);
+  }
+  .divya-darshan-shell .dd-pada-art-col .gallery-plate {
+    padding: 8px;
+    border-radius: 14px;
+  }
+  .divya-darshan-shell .dd-pada-reading {
+    padding: 20px 17px;
+    border-radius: 14px;
+  }
+  .divya-darshan-shell .dd-pada-reading .dd-original-verse {
+    padding-top: 20px;
+  }
+  .divya-darshan-shell .dd-original-verse .font-devanagari-verse {
+    font-size: 1.23rem;
+    line-height: 2.05;
+  }
+  .divya-darshan-shell .dd-meaning-block {
+    padding: 17px 15px;
+    border-radius: 11px;
+  }
+  .divya-darshan-shell .dd-meaning-block .font-devanagari {
+    font-size: 1rem;
+    line-height: 1.98;
+  }
+  .divya-darshan-shell .dd-meaning-block .font-editorial {
+    font-size: 1.02rem;
+    line-height: 1.78;
+  }
+  .divya-darshan-shell .dd-pada-centered {
+    padding: 28px 14px 120px;
+  }
+  .divya-darshan-shell .dd-pada-centered > .text-center {
+    padding: 21px 14px;
+    border-radius: 14px;
+  }
+  .divya-darshan-shell .dd-pada-centered .dd-original-verse .font-devanagari-verse {
+    font-size: 1.22rem;
+    line-height: 2.08;
+  }
+  .divya-darshan-shell .dd-pada-reading nav,
+  .divya-darshan-shell .dd-pada-centered nav {
+    margin-top: 25px;
+    padding-top: 16px;
+    gap: 10px;
+  }
+  .divya-darshan-shell .dd-pada-reading nav button,
+  .divya-darshan-shell .dd-pada-centered nav button {
+    min-height: 64px;
+    padding: 10px 11px;
+  }
+  .divya-darshan-shell .dd-dock-wrap {
+    padding-inline: 9px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .divya-darshan-shell .dd-dock {
+    min-height: 52px;
+    padding: 5px 6px;
+    gap: 3px;
+    border-radius: 14px;
+  }
+  .divya-darshan-shell .dd-dock button {
+    min-width: 35px;
+    min-height: 37px;
+    height: 37px;
+  }
+  .divya-darshan-shell .dd-dock .gap-3 {
+    gap: 5px;
+  }
+  .divya-darshan-shell .dd-dock button[title*="Jump to any folio"] {
+    min-width: 58px;
+    padding-inline: 5px;
+  }
+  .divya-darshan-shell .dd-index-panel {
+    max-width: 100vw;
+  }
+  .divya-darshan-shell .dd-index-header {
+    padding: 20px 18px 15px;
+  }
+  .divya-darshan-shell .dd-index-panel > div:nth-child(2) {
+    padding-inline: 18px;
+  }
+}
+
+@media (hover: none) {
+  .divya-darshan-shell .dd-artwork-frame:hover img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divya-darshan-shell *,
+  .divya-darshan-shell *::before,
+  .divya-darshan-shell *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .divya-darshan-shell .dd-pada-reading,
+  .divya-darshan-shell .dd-pada-centered > .text-center,
+  .divya-darshan-shell .dd-dock,
+  .divya-darshan-shell .dd-index-panel {
+    border-width: 1.5px;
+  }
+}
+
+@media print {
+  .divya-darshan-shell {
+    background: #fff !important;
+    color: #1d1d1d !important;
+  }
+  .divya-darshan-shell .dd-pada-reading,
+  .divya-darshan-shell .dd-pada-centered > .text-center {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

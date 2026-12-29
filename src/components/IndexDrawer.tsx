@@ -107,7 +107,7 @@ export function IndexDrawer({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[60] flex justify-end" role="dialog" aria-modal="true" aria-label="Exhibition Index">
+        <div className="fixed inset-0 z-[60] flex justify-end dd-index-layer" role="dialog" aria-modal="true" aria-label="Exhibition Index">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -124,10 +124,10 @@ export function IndexDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl dd-index-panel"
           >
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-[var(--border)] px-6 pt-6 pb-4">
+            <div className="flex items-start justify-between border-b border-[var(--border)] px-6 pt-6 pb-4 dd-index-header">
               <div>
                 <p className="font-ui text-[0.68rem] uppercase tracking-[0.2em] text-[var(--accent)]">
                   Index · अनुक्रमणिका

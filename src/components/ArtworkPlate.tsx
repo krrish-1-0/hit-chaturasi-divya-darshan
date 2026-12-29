@@ -21,14 +21,14 @@ export function ArtworkPlate({
   onExpand,
 }: ArtworkPlateProps) {
   return (
-    <figure className={cn("w-full", className)}>
+    <figure className={cn("w-full dd-artwork-plate", className)}>
       <button
         type="button"
         onClick={onExpand}
         disabled={!onExpand}
         aria-label={onExpand ? `Inspect artwork: ${alt}` : alt}
         className={cn(
-          "gallery-plate group relative block w-full overflow-hidden p-2 sm:p-2.5 text-left transition-transform duration-500 ease-out",
+          "gallery-plate group relative block w-full overflow-hidden p-2 sm:p-2.5 text-left transition-transform duration-500 ease-out dd-artwork-frame",
           onExpand && "cursor-zoom-in focus-visible:outline-offset-4"
         )}
       >
