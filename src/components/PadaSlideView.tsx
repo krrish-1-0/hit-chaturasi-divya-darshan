@@ -75,7 +75,7 @@ export function PadaSlideView({
   );
 
   const verseBlock = (
-    <div className="space-y-1">
+    <div className="space-y-1 dd-original-verse">
       {verseLines.map((line, idx) => {
         const refrain = isRefrainLine(line);
         return (
@@ -97,7 +97,7 @@ export function PadaSlideView({
   );
 
   const meaningBlock = (
-    <div className="space-y-6">
+    <div className="space-y-6 dd-meaning-block">
       {showHi && (
         <div>
           <p className="mb-2.5 font-ui text-[0.66rem] uppercase tracking-[0.22em] text-[var(--muted)]">
@@ -162,10 +162,10 @@ export function PadaSlideView({
   // Illustrated Gallery Spread (62 padas with sacred miniature plates)
   if (hasImage && slide.image) {
     return (
-      <article className="mx-auto max-w-6xl px-6 py-8 sm:px-10 md:py-12 lg:px-14">
+      <article className="mx-auto max-w-6xl px-6 py-8 sm:px-10 md:py-12 lg:px-14 dd-pada-page dd-pada-illustrated">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Sticky Exhibition Plate */}
-          <div className="mx-auto w-full max-w-sm lg:sticky lg:top-24 lg:col-span-5 lg:max-w-none">
+          <div className="mx-auto w-full max-w-sm lg:sticky lg:top-24 lg:col-span-5 lg:max-w-none dd-pada-art-col">
             <ArtworkPlate
               src={slide.image}
               alt={`Sacred plate for Pada ${slide.id}: ${slide.firstLine}`}
@@ -184,7 +184,7 @@ export function PadaSlideView({
           </div>
 
           {/* Right Frameless Editorial Folio */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 dd-pada-reading">
             {eyebrow}
 
             <p className="mt-2 font-editorial text-lg italic leading-snug text-[var(--ink-secondary)] sm:text-[1.2rem]">
@@ -211,7 +211,7 @@ export function PadaSlideView({
 
   // Serene Full-Text Manuscript Folio (22 padas without explicit image)
   return (
-    <article className="mx-auto max-w-3xl px-6 py-10 sm:px-10 md:py-14">
+    <article className="mx-auto max-w-3xl px-6 py-10 sm:px-10 md:py-14 dd-pada-page dd-pada-centered">
       {eyebrow}
 
       <div className="mt-6 text-center">

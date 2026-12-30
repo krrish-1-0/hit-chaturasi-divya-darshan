@@ -437,9 +437,9 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300">
+      <div className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] transition-colors duration-300 divya-darshan-shell">
         {/* Subtle Reading Progress Hairline */}
-        <div className="no-print fixed top-0 right-0 left-0 z-50 h-[2px] bg-[var(--border)]">
+        <div className="no-print fixed top-0 right-0 left-0 z-50 h-[2px] bg-[var(--border)] dd-progress">
           <motion.div
             className="h-full bg-[var(--accent)]"
             initial={false}
@@ -451,13 +451,13 @@ export default function App() {
         {/* Quiet Top Exhibition Header */}
         <header
           className={cn(
-            "no-print sticky top-0 z-40 h-14 transition-colors duration-300",
+            "no-print sticky top-0 z-40 h-14 transition-colors duration-300 dd-topbar",
             isScrolled
               ? "border-b border-[var(--border)] bg-[var(--bar-bg)] backdrop-blur-md"
               : "bg-[var(--canvas)]/92 backdrop-blur-sm"
           )}
         >
-          <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-8 lg:px-14">
+          <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-8 lg:px-14 dd-topbar-inner">
             {/* Brand */}
             <button
               type="button"
@@ -561,7 +561,7 @@ export default function App() {
         </header>
 
         {/* Exhibition Reading Stage */}
-        <main className="min-h-[calc(100vh-3.5rem)] pb-24">
+        <main className="min-h-[calc(100vh-3.5rem)] pb-24 dd-stage">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={currentKey}
@@ -610,8 +610,8 @@ export default function App() {
         </main>
 
         {/* Whisper-Quiet Bottom Reader Dock */}
-        <div className="no-print pointer-events-none fixed right-0 bottom-0 left-0 z-40 px-4 pb-4">
-          <div className="pointer-events-auto mx-auto flex max-w-2xl items-center justify-between gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bar-bg)] px-2.5 py-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.28)] backdrop-blur-md sm:px-3">
+        <div className="no-print pointer-events-none fixed right-0 bottom-0 left-0 z-40 px-4 pb-4 dd-dock-wrap">
+          <div className="pointer-events-auto mx-auto flex max-w-2xl items-center justify-between gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bar-bg)] px-2.5 py-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.28)] backdrop-blur-md sm:px-3 dd-dock">
             {/* Previous */}
             <button
               type="button"
